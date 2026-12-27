@@ -26,9 +26,9 @@ test('F3.1 M0 desktop', async ({ page }) => {
     await expect(page.getByText('Sắp diễn ra · 35 phút')).toBeVisible()
     const box = await grid(page).boundingBox()
     console.log(w, h, box)
-    expect(box!.x).toBe(w === 1280 ? 273 : 281)
-    expect(box!.y).toBe(w === 1440 ? 95 : 83)
-    expect(box!.y + box!.height).toBe(h - 30)
+    expect(box!.x).toBe(w === 1280 ? 281 : 289)
+    expect(box!.y).toBe(w === 1440 ? 96 : 84)
+    expect(box!.y + box!.height).toBe(h - 31)
     await shot(page, 'F3.1-' + w)
     if (w === 1440) {
       await button(page, 'Đổi sáng tối').click()
@@ -36,6 +36,35 @@ test('F3.1 M0 desktop', async ({ page }) => {
       await shot(page, 'F3.1-dark')
       await button(page, 'Đổi sáng tối').click()
       await page.mouse.move(0, 0)
+    }
+  }
+})
+
+test('Khung nội dung cách đều thanh bên và mép màn hình, tràn viền trên điện thoại', async ({
+  page,
+}) => {
+  const main = page.getByRole('main')
+  for (const width of [1280, 1121, 1120, 768, 767, 390]) {
+    await open(page, width, 820)
+    const rail = width > 1120 ? 256 : width >= 768 ? 64 : 0
+    const gap = rail ? 8 : 0
+    if (rail) {
+      await expect(sidebar(page)).toHaveCSS('border-right-width', '0px')
+      expect((await sidebar(page).boundingBox())!.width).toBe(rail)
+    }
+    await expect(main).toHaveCSS('border-radius', rail ? '16px' : '0px')
+    await expect(main).toHaveCSS('border-width', rail ? '1px' : '0px')
+    expect(await main.boundingBox()).toEqual({
+      x: rail + gap,
+      y: gap,
+      width: width - rail - 2 * gap,
+      height: 820 - 2 * gap,
+    })
+    if (width > 1120) {
+      await menu(page).click()
+      await expect(main).toHaveCSS('width', `${width - 16}px`)
+      expect((await main.boundingBox())!.x).toBe(8)
+      await menu(page).click()
     }
   }
 })

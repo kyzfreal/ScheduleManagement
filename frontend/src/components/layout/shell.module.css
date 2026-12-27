@@ -22,12 +22,7 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-calendar);
-  border: 1px solid var(--border-default);
-  border-right: 0;
-  border-radius: 18px 0 0 18px;
-  margin: 7px 0;
   padding: 0 var(--gutter) 22px;
-  box-shadow: 0 1px 4px var(--shadow-color);
 }
 .drawer {
   padding: 0;
@@ -48,11 +43,12 @@
     transform: translateX(-100%);
   }
 }
-@media (max-width: 1120px) {
+@media (min-width: 768px) {
   .workspace {
-    margin: 0;
-    border: 0;
-    border-radius: 0;
+    margin: 8px;
+    border: 1px solid var(--border-default);
+    border-radius: 16px;
+    box-shadow: 0 1px 4px var(--shadow-color);
   }
 }
 .spacer {

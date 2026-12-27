@@ -4,7 +4,6 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-default);
   color: var(--text-primary);
 }
 .scroll {
@@ -267,7 +266,6 @@
   align-items: center;
   gap: 12px;
   padding: 12px 0;
-  border-right: 1px solid var(--border-default);
   background: var(--bg-sidebar);
 }
 .tablet > svg {
