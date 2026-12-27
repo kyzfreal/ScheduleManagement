@@ -14,6 +14,23 @@ Bài tập lớn môn Phát triển phần mềm hướng dịch vụ. Hệ th�
 
 ---
 
+## Mở Astral bằng Run_me.bat trên Windows
+
+Sau khi cài các công cụ và cấu hình `.env` theo **bước 1** bên dưới, nhấp đúp **[Run_me.bat](Run_me.bat)** ở thư mục gốc. Launcher dùng Windows PowerShell 5.1, Docker Desktop với Linux containers và PostgreSQL trong `compose.yaml`. Nếu dùng PostgreSQL cài riêng hoặc cần tự động tải lại backend khi sửa code, dùng cách chạy thủ công bên dưới.
+
+1. Launcher kiểm tra cổng và cấu hình. Khi thiếu môi trường Python hoặc Vite, chỉ chọn `y` nếu muốn tạo `.venv`, cài thư viện hoặc chạy `npm ci`. Lần đầu cần mạng để tải các gói và image chưa có trên máy.
+2. Nếu Docker đang tắt, launcher gọi `docker desktop start` (tối đa 120 giây). Nếu phiên bản Desktop chưa có lệnh này, hãy mở Docker Desktop trước hoặc cập nhật. Launcher chờ PostgreSQL sẵn sàng và kiểm tra migration. Khi được hỏi về `alembic upgrade head`, hãy sao lưu DB hiện có trước khi chọn `y`. Chọn `n` để hủy.
+3. FastAPI chạy tại `127.0.0.1:8000`. Vite dùng API thật trong phiên này, kể cả khi cấu hình mặc định là mock. Trình duyệt mở [Astral](http://localhost:5173) khi cả hai đã sẵn sàng. Giữ `http://localhost:5173` trong `CORS_ORIGINS` và dùng cùng địa chỉ cho `GOOGLE_FRONTEND_ORIGIN`.
+
+| Phím | Thao tác |
+| --- | --- |
+| `1` / `2` | Mở lại website / Swagger |
+| `3` | Xem 20 dòng cuối mỗi log trong `.runtime/`. Kiểm tra dữ liệu riêng tư trước khi chia sẻ log. |
+| `4` | Dừng API và web do launcher mở, cùng container DB nếu launcher đã bật nó. Giữ volume, Docker Desktop và DB đã chạy từ trước. |
+| `0` | Đóng bảng điều khiển và giữ dịch vụ chạy. Mở lại file để dùng lại các tiến trình. |
+
+Sau khi thay đổi `.env` hoặc code backend, dừng rồi mở lại. Có thể chạy `.\Run_me.bat -Stop` từ PowerShell để dừng trực tiếp hoặc `.\Run_me.bat -NoBrowser` để không mở trình duyệt. Nếu một chương trình khác đang giữ cổng 8000 hoặc 5173, kiểm tra và đóng chương trình đó trước. Launcher không tự đổi cổng hay ghi đè file cấu hình. Để chạy các kiểm thử khởi động trên Windows, giải phóng hai cổng rồi chạy `python scripts/test_launcher.py`.
+
 ## Chạy lần đầu trên Windows
 
 Yêu cầu: **Git, Python 3.12, Node.js (20+ / đã thử Node 24.19.0) và Docker Desktop** (hoặc PostgreSQL cài sẵn). Các lệnh bên dưới dùng PowerShell.
